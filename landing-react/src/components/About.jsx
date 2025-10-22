@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 
 export default function About() {
   return (
@@ -6,7 +6,7 @@ export default function About() {
       <div className="about-text">
         <h2>Sobre JobApp</h2>
         <p>
-          Encuentra trabajos cercanos y recibe notificaciones de nuevas oportunidades según tus habilidades.
+          Encuentra trabajos cercanos y recibe notificaciones de nuevas oportunidades segÃºn tus habilidades.
         </p>
       </div>
       <div className="about-image">
@@ -15,3 +15,4 @@ export default function About() {
     </section>
   );
 }
+

@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
@@ -68,4 +68,107 @@ button:focus-visible {
   button {
     background-color: #f9f9f9;
   }
+}
+/* flotado sutil para el carrusel del hero */
+@keyframes floatY {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+.float-y { animation: floatY 4s ease-in-out infinite; }
+/* halo neÃ³n para el carrusel */
+
+
+/* espacio para que el halo no se corte y el hero respire */
+.hero { padding-block: clamp(24px, 5vh, 56px); }
+/* aire interno para que el glow no se pegue a los bordes */
+.hero .hero-image { position: relative; padding: 16px; border-radius: 16px; }
+.hero .hero-image > .float-y
+
+
+/* compactar texto del hero */
+.hero p{
+  line-height: 1.18 !important;   /* más pegado */
+  margin: 6px 0 0 !important;     /* casi sin separación */
+}
+/* === HERO compacto === */
+.hero{ padding-block: clamp(16px,4vh,40px) !important; }
+.hero .hero-content{
+  display:flex; flex-direction:column; row-gap:10px; /* junta título, texto y botón */
+}
+.hero .hero-content h1,
+.hero .hero-content h2{ margin:0 !important; line-height:1.05; }
+.hero .hero-content p{ margin:0 !important; line-height:1.25; max-width:60ch; }
+.hero .hero-content button{ margin-top:8px !important; } /* botón pegado al texto */
+/* halo celeste suave solo en la imagen */
+
+
+/* glow fuerte y adaptativo al tamaño del carrusel */
+
+:root{ --neon-rgb: 125,211,252; } /* celeste */
+
+
+/* marco neón suave y adaptable */
+
+
+/* un poco de halo sobre la imagen, sutil */
+
+:root{ --neon-rgb:125,211,252; } /* celeste */
+  /* un solo contenedor */
+
+
+:root{ --neon-rgb:125,211,252; } /* celeste */
+
+
+
+/* UN solo marco neón. Se ajusta a la zona visible de la imagen mediante variables. */
+
+:root{ --tube-rgb: 125, 211, 252; } /* celeste base */
+
+
+
+/* ÚNICO borde con efecto tubo + glow. Se adapta vía --inset-* y --tube/--spread */
+
+:root{ --neon-rgb:125,211,252; } /* celeste */
+
+
+
+/* overlay que toma exactamente el tamaño del <img> */
+
+
+/* tubo + glow con degradado celeste */
+
+:root{ --neon-rgb:125,211,252; }
+
+.neon-glow{ position:relative; border-radius:inherit; }
+
+.neon-frame{
+  position:absolute;
+  inset: var(--inset-t,10px) var(--inset-r,10px) var(--inset-b,10px) var(--inset-l,10px);
+  border-radius: inherit;
+  border: var(--tube,4px) solid rgba(var(--neon-rgb),.95);
+  /* degradado sutil en los 4 lados */
+  background:
+    linear-gradient(to right, transparent, rgba(var(--neon-rgb),.6), transparent) top/100% 1px no-repeat,
+    linear-gradient(to right, transparent, rgba(var(--neon-rgb),.6), transparent) bottom/100% 1px no-repeat,
+    linear-gradient(to bottom, transparent, rgba(var(--neon-rgb),.6), transparent) left/1px 100% no-repeat,
+    linear-gradient(to bottom, transparent, rgba(var(--neon-rgb),.6), transparent) right/1px 100% no-repeat;
+  box-shadow:
+    0 0 calc(var(--spread,44px)*.55) rgba(var(--neon-rgb),.90),
+    0 0 calc(var(--spread,44px)*.95) rgba(var(--neon-rgb),.55),
+    0 0 calc(var(--spread,44px)*1.60) rgba(var(--neon-rgb),.28);
+  pointer-events:none;
+}
+:root{ --container: clamp(16px, 5vw, 56px); --maxw: 1200px; }
+.container{ width:min(100% - 2*var(--container), var(--maxw)); margin-inline:auto; }
+:focus-visible{ outline:2px solid #60a5fa; outline-offset:2px; }
+
+/* Scroll-reveal sutil */
+.reveal{ opacity:0; transform:translateY(12px); transition:opacity .5s ease, transform .5s ease; }
+.reveal.in{ opacity:1; transform:none; }
+
+/* Respeta accesibilidad de movimiento */
+@media (prefers-reduced-motion: reduce){
+  .float-y{ animation:none !important; }
+  .reveal{ transition:none; transform:none; opacity:1; }
 }
